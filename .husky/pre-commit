@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+
+pnpm exec lint-staged
+
+branch=$(git branch --show-current 2>/dev/null || git rev-parse --abbrev-ref HEAD)
+
+case "$branch" in
+develop|main)
+	pnpm verify:fast
+	;;
+esac

@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+
+# Push без проверок (полный verify:fast — только pre-commit на develop/main).

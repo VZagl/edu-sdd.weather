@@ -1,0 +1,8 @@
+# Единые переводы строк в репозитории (LF). Согласовано с Prettier (endOfLine: lf).
+* text=auto eol=lf
+
+# Windows-скрипты
+*.{cmd,bat} text eol=crlf
+
+# Бинарные файлы
+*.{png,jpg,jpeg,gif,webp,ico,svg,woff,woff2,ttf,eot,pdf,zip,gz,7z,bin,exe,dll} binary

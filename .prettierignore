@@ -1,0 +1,33 @@
+*.txt
+memory-bank/.qa_validation_status
+
+# TOML (Cargo.toml и др.) — Prettier не имеет парсера по умолчанию
+*.toml
+
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+bun.lockb
+*-lock.json
+*-lock.yaml
+*.lock
+*.lockb
+
+# Артефакты сборки, кэш и зависимости (см. .gitignore)
+node_modules
+dist
+dist-ssr
+coverage
+playwright-report
+test-results
+.cache
+.vite
+temp
+
+# Read-only копия документации backend (см. AGENTS.md)
+spec.include
+
+# HTML-прототипы (read-only канон, см. raw-input-discussion/ui-screens/)
+raw-input-discussion/ui-screens/
+raw-input-discussion/ui-screens.*/
