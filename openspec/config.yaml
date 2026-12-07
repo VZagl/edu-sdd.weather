@@ -1,32 +1,28 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+# Ограничения для артефактов OpenSpec (дополняют шаблоны схемы spec-driven и
+# `openspec instructions <artifact> --change <id>`). Общий стек и структура кода —
+# docs/project/; процесс репозитория — docs/common/workflow.md.
+context: |
+  edu-sdd.weather — SPA прогноза погоды (веб, не PWA). Видение продукта:
+  docs/project/product-vision.md (детали уточняются с заказчиком).
+  Версия X.Y.Z.B: package.json version + build, formatProductVersion, Vite define.
+  Перед merge — pnpm verify:fast; describe/it в тестах на русском.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Product-change: в Why/Impact ссылаться на docs/project/product-vision.md
+  specs:
+    - Сценарии с видимым UI — формулировки на языке локали по умолчанию или через ключи i18n (docs/project/)
+  tasks:
+    - В каждой задаче с чекбоксом указать способ проверки (команда, тест, наблюдаемое поведение)
+  design:
+    - Решения по маршрутизации, состоянию и границам API; требования не копировать из specs
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - Следовать openspec status/tasks для активного change
+  archive:
+    guidance:
+      - После archive product-change с пользовательским эффектом — релизная гигиена в docs/common/workflow.md

@@ -1,5 +1,4 @@
 *.txt
-memory-bank/.qa_validation_status
 
 # TOML (Cargo.toml и др.) — Prettier не имеет парсера по умолчанию
 *.toml

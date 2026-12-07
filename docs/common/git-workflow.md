@@ -28,41 +28,41 @@ git checkout -b fix/BUG-456-auth-redirect-loop
 git checkout -b refactor/improve-logging-middleware
 ```
 
-### Задачи Memory Bank и feature-ветки
+### OpenSpec change и feature-ветки
 
-При старте задачи через `/van` (Memory Bank System) каждая задача получает отдельную короткоживущую feature-ветку. Операционные шаги — в `docs/common/memory-bank-usage.md` → «Git-ветка».
+Одна итерация = один **OpenSpec change** (`openspec new change "<id>"`) и короткоживущая feature-ветка. Карта шагов — [workflow.md](./workflow.md).
 
-**Соглашение об именовании (из `task_id`):**
+**Соглашение об именовании (из `<change-id>`):**
 
-| Тип задачи                 | Шаблон                                     | Пример (`task_id`: `step-base-ui-layout`) |
-| -------------------------- | ------------------------------------------ | ----------------------------------------- |
-| Шаг плана / фича           | `feat/<task_id>`                           | `feat/step-base-ui-layout`                |
-| Исправление бага           | `fix/<task_id>`                            | `fix/step-auth-redirect`                  |
-| Рефакторинг / docs-only MB | `chore/<task_id>` или `refactor/<task_id>` | `chore/step-update-deps`                  |
+| Тип              | Шаблон              | Пример (`change-id`: `weather-app-scaffold`)      |
+| ---------------- | ------------------- | ------------------------------------------------- |
+| Фича / заготовка | `feat/<change-id>`  | `feat/weather-app-scaffold`                       |
+| Исправление      | `fix/<change-id>`   | `fix/e2e-smoke-locale`                            |
+| Tooling / docs   | `chore/<change-id>` | `chore/strip-memory-bank-adopt-openspec-workflow` |
 
 **Workflow:**
 
 1. Базовая ветка: `develop` (или `main`, если `develop` отсутствует)
 2. `git fetch origin` → `git checkout <base>` → `git pull origin <base>`
-3. `git checkout -b <prefix>/<task_id>` (префикс — по типу задачи)
-4. Все коммиты задачи остаются в этой ветке до merge через `/git-merge-to` или вручную
+3. `git checkout -b <prefix>/<change-id>`
+4. Коммиты до merge через `/git-merge-to` или вручную (только с явным подтверждением пользователя)
 
 **Правила:**
 
-- Не вносить продуктовые изменения в `develop`/`main` при активной задаче Memory Bank
-- Имя ветки фиксируется в `memory-bank/tasks.md` при инициализации `/van`
-- После `/close-task` при необходимости выполнить merge через `/git-merge-to` (feature → `develop`; с `develop` — в `main`) или вручную (только с явным подтверждением пользователя). **Удаление feature-ветки не выполняется по умолчанию** — можно предложить пользователю; удалять **только после явного подтверждения**
+- Не вносить чужие продуктовые изменения в `develop`/`main` вне согласованного merge
+- Имя ветки согласовать с `change-id` (в proposal или в чате)
+- После `openspec archive` и релизной гигиены при необходимости — `/git-merge-to`. **Удаление feature-ветки не выполняется по умолчанию** — только после явного подтверждения пользователя
 
-### Проверка Memory Bank перед merge в develop
+### Проверка перед merge feature → develop
 
-Перед merge feature-ветки задачи Memory Bank в `develop` (или fallback `main`) обязательно проверить:
+Перед merge feature-ветки в `develop` (или fallback `main`) проверить:
 
-1. `/close-task` выполнена, Current Task очищена, completed-карточка `{task_id}` существует в feature-ветке.
-2. В completed-карточке зафиксировано итоговое решение отдельно для `product-roadmap.md` и `implementation-plan.md`.
-3. Если решение требовало обновления документа, соответствующее изменение выполнено командой `/close-task` и присутствует в diff feature-ветки.
-4. В ветке нет незавершённого решения `CLOSE-DOCS`; проектные плановые документы не изменялись вне `/close-task`.
+1. Реализация по `openspec/changes/<id>/tasks.md` завершена или осознанно принято иное (зафиксировано пользователем).
+2. `openspec validate --change "<id>"` без блокирующих ошибок.
+3. Для product-change: `openspec archive "<id>"` выполнен (или будет в том же PR до merge — по договорённости).
+4. `pnpm verify:fast` (или согласованный минимум) успешен на ветке.
 
-Если хотя бы одна проверка не выполнена, merge не начинать: вернуться к текущей задаче или повторно вызвать `/close-task` для устранения расхождения.
+Если проверка не пройдена — merge не начинать.
 
 ### Удаление feature-веток
 
@@ -212,8 +212,8 @@ git commit -F .git-commit-msg.txt  # chore: разрешить конфликт�
 
 ## Чеклист работы с Git
 
-- [ ] Создана feature-ветка из develop/main с правильным именем (для задач Memory Bank — при `/van`, см. «Задачи Memory Bank и feature-ветки»)
-- [ ] Для задачи Memory Bank выполнена pre-merge проверка completed-карточки и плановых документов
+- [ ] Создана feature-ветка из develop/main с правильным именем (см. «OpenSpec change и feature-ветки»)
+- [ ] Выполнена pre-merge проверка OpenSpec и verify (см. «Проверка перед merge»)
 - [ ] Коммиты атомарные и следуют Conventional Commits
 - [ ] Выполнен rebase на develop перед PR
 - [ ] Merge с --no-ff и сообщением в формате Conventional Commits

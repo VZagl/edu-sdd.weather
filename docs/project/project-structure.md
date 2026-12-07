@@ -32,3 +32,17 @@
 - `playwright.config.ts` — E2E (`pnpm build && pnpm preview`)
 - `eslint.config.js` — ESLint (алиасы и named export в `src/`)
 - `tsconfig.app.json` — TypeScript для `src/`
+- `openspec/` — OpenSpec: changes, specs, `config.yaml`
+
+## Версия продукта
+
+Отображаемая версия **X.Y.Z.B**:
+
+| Часть | Где хранится               | Смысл                                   |
+| ----- | -------------------------- | --------------------------------------- |
+| X.Y.Z | `package.json` → `version` | semver релиза                           |
+| B     | `package.json` → `build`   | номер сборки между релизами (целое ≥ 0) |
+
+Строка **X.Y.Z.B** собирается только через `formatProductVersion` (`src/lib/productVersion.ts`), цепочка: `package.json` → `vite.config.ts` (`define.__APP_VERSION__`) → `APP_VERSION` в коде.
+
+После завершённой **product**-итерации (см. [workflow.md](../common/workflow.md)) увеличить `build` на 1: `pnpm version:increment-build`. Пункт в `CHANGELOG` только о смене `build` не добавлять.

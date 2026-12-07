@@ -1,5 +1,5 @@
 /**
- * Увеличивает поле `build` в package.json на 1 (шаг /close-task).
+ * Увеличивает поле `build` в package.json на 1 (релизная гигиена — workflow.md).
  * Запуск: node scripts/increment-build.mjs
  */
 import fs from 'node:fs';
