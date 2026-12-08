@@ -1,0 +1,20 @@
+{
+	"app": {
+		"title": "Weather"
+	},
+	"home": {
+		"heading": "Weather",
+		"placeholder": "A weather forecast for your area will appear here soon."
+	},
+	"header": {
+		"version": "Version {{version}}"
+	},
+	"languageSwitcher": {
+		"label": "Interface language",
+		"option": {
+			"ru": "Русский",
+			"en": "English",
+			"uk": "Українська"
+		}
+	}
+}
