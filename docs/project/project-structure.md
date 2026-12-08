@@ -45,4 +45,4 @@
 
 Строка **X.Y.Z.B** собирается только через `formatProductVersion` (`src/lib/productVersion.ts`), цепочка: `package.json` → `vite.config.ts` (`define.__APP_VERSION__`) → `APP_VERSION` в коде.
 
-После завершённой **product**-итерации (см. [workflow.md](../common/workflow.md)) увеличить `build` на 1: `pnpm version:increment-build`. Пункт в `CHANGELOG` только о смене `build` не добавлять.
+После завершённой **product**-итерации (см. [workflow.md](../common/workflow.md)): релизная гигиена через **`/ops-close-change`** (`pnpm version:increment-build`, пункт в публичный [CHANGELOG.md](../../CHANGELOG.md) при необходимости). Пункт только о смене **B** не добавлять.

@@ -67,7 +67,7 @@ openspec new change "<id>"     # или /openspec-propose в Cursor
   → /ops-apply-openspec        # реализация по tasks.md
   → openspec validate <id>
   → openspec archive <id>      # delta → openspec/specs/
-  → релизная гигиена (build, CHANGELOG по правилам)
+  → /ops-close-change          # build, CHANGELOG (только после archive)
   → merge feature → develop (/git-merge-to)
 ```
 
