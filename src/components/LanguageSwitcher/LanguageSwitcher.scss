@@ -1,0 +1,25 @@
+.language-switcher {
+	display: inline-flex;
+}
+
+.language-switcher__control {
+	cursor: pointer;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--bg);
+	padding: 6px 10px;
+	color: inherit;
+	font: inherit;
+}
+
+.visually-hidden {
+	position: absolute;
+	margin: -1px;
+	padding: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}

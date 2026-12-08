@@ -1,0 +1,20 @@
+{
+	"app": {
+		"title": "Погода"
+	},
+	"home": {
+		"heading": "Погода",
+		"placeholder": "Здесь скоро появится прогноз погоды для вашего региона."
+	},
+	"header": {
+		"version": "Версия {{version}}"
+	},
+	"languageSwitcher": {
+		"label": "Язык интерфейса",
+		"option": {
+			"ru": "Русский",
+			"en": "English",
+			"uk": "Українська"
+		}
+	}
+}
