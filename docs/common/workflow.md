@@ -60,10 +60,12 @@ openspec new change "<id>"
 
 ## Slash-команды
 
-| Команда               | Назначение                           |
-| --------------------- | ------------------------------------ |
-| `/git-commit`         | Сообщение коммита по staged          |
-| `/git-merge-to`       | feature → develop или develop → main |
-| `/git-merge-to-build` | ветка → `build` (стенд)              |
+| Команда               | Назначение                                  |
+| --------------------- | ------------------------------------------- |
+| `/git-commit`         | Сообщение коммита по staged                 |
+| `/git-feature-branch` | Feature-ветка для change (с подтверждением) |
+| `/ops-apply-openspec` | Реализация change + ветка перед `src/`      |
+| `/git-merge-to`       | feature → develop или develop → main        |
+| `/git-merge-to-build` | ветка → `build` (стенд)                     |
 
 OpenSpec: `openspec new change`, `openspec status`, `openspec archive` — через CLI или skills, не дублировать отдельными slash-файлами без необходимости.

@@ -265,6 +265,7 @@ describe('Рендеринг', () => {
 Планирование и требования — **OpenSpec** (`openspec/`), схема **spec-driven**.
 
 - Перед продуктовой работой по фиче: активный change (`openspec list`, `openspec status --change "<id>"`).
+- **Реализация change** (`src/`, `e2e/`): команда [`.cursor/commands/ops-apply-openspec.md`](.cursor/commands/ops-apply-openspec.md) (`/ops-apply-openspec`) — **до первой правки прикладного кода** выполнить [`.cursor/commands/git-feature-branch.md`](.cursor/commands/git-feature-branch.md) (план ветки `feat/<change-id>`, подтверждение пользователя, затем `pnpm branch:feature -- <change-id>`).
 - Завершение итерации: `openspec validate` → `openspec archive`; релизная гигиена — [workflow.md](docs/common/workflow.md).
 - При сжатии контекста чата — [`.cursor/rules/context-preservation.mdc`](.cursor/rules/context-preservation.mdc) (если файл есть в репозитории).
 
