@@ -7,7 +7,7 @@
 
 ## 2. Документация и i18n
 
-- [x] 2.1 Убедиться, что [docs/project/i18n.md](../../docs/project/i18n.md) и ссылка в [README.md](../../docs/project/README.md) отражают политику resolver; проверить чтение файла вручную
+- [x] 2.1 Убедиться, что [docs/project/i18n.md](../../docs/project/i18n.md#locale-runtime) и ссылка в [README.md](../../docs/project/README.md#project-docs) отражают политику resolver; проверить чтение файла вручную
 - [x] 2.2 Реализовать `src/i18n/` (словари `ru`/`en`/`uk`, `resolveInitialLocale`, `persistLocale`, `initI18n`, sync `html[lang]`); unit-тесты resolver: storage приоритетнее navigator; неподдерживаемый язык → `en`
 - [x] 2.3 Подключить i18n до рендера в `main.tsx`; проверить `pnpm dev` — при `ru-RU` и пустом storage UI на русском
 
@@ -24,5 +24,5 @@
 
 ## Workflow follow-up
 
-- `openspec validate replace-vite-template-with-site-scaffold`, затем archive по [workflow.md](../../docs/common/workflow.md).
+- `openspec validate replace-vite-template-with-site-scaffold`, затем archive по [workflow.md](../../docs/common/workflow.md#openspec-change-cycle).
 - Ветка при apply: `feat/replace-vite-template-with-site-scaffold` (по запросу пользователя или явной команде).

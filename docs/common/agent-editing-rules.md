@@ -2,7 +2,9 @@
 
 # Правила внесения изменений в код
 
-Правки `.md`: те же требования к плану и подтверждению, что для кода; разметка — по [markdown-conventions.md](markdown-conventions.md).
+<a id="agent-editing"></a>
+
+Правки `.md`: те же требования к плану и подтверждению, что для кода; разметка — по [markdown-conventions.md → ссылки на раздел](markdown-conventions.md#cross-file-section-links).
 
 ## Перед применением
 

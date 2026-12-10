@@ -2,16 +2,16 @@ schema: spec-driven
 
 # Ограничения для артефактов OpenSpec (дополняют шаблоны схемы spec-driven и
 # `openspec instructions <artifact> --change <id>`). Общий стек и структура кода —
-# docs/project/; процесс репозитория — docs/common/workflow.md.
+# docs/project/; процесс репозитория — docs/common/workflow.md#openspec-change-cycle
 context: |
   edu-sdd.weather — SPA прогноза погоды (веб, не PWA). Видение продукта:
-  docs/project/product-vision.md (детали уточняются с заказчиком).
+  docs/project/product-vision.md#product-vision (детали уточняются с заказчиком).
   Версия X.Y.Z.B: package.json version + build, formatProductVersion, Vite define.
   Перед merge — pnpm verify:fast; describe/it в тестах на русском.
 
 rules:
   proposal:
-    - 'Product-change: в Why/Impact ссылаться на docs/project/product-vision.md'
+    - 'Product-change: в Why/Impact ссылаться на docs/project/product-vision.md#product-vision'
   specs:
     - 'Сценарии с видимым UI — формулировки на языке локали по умолчанию или через ключи i18n (docs/project/)'
   tasks:
@@ -22,7 +22,7 @@ rules:
 operations:
   apply:
     guidance:
-      - Следовать openspec status/tasks для активного change
+      - 'Реализация: docs/common/workflow.md#openspec-change-cycle и .cursor/commands/ops-apply-openspec.md#ops-apply-openspec; openspec status/tasks для активного change'
   archive:
     guidance:
-      - После archive product-change с пользовательским эффектом — релизная гигиена в docs/common/workflow.md
+      - После archive product-change с пользовательским эффектом — релизная гигиена в docs/common/workflow.md#release-hygiene

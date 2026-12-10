@@ -4,11 +4,15 @@
 
 ## Стратегия ветвления: Feature-Branch Workflow
 
+<a id="feature-branch-workflow"></a>
+
 Использовать **feature-branch workflow** с короткоживущими ветками. Вся разработка ведётся в отдельных ветках.
 
 **Структура веток:**
 
-- **`main`**: готова к продакшену / релизу, защищена. Push в `main` **может запустить деплой HTTPS-стенда**, если включён CI-workflow (`deploy.yml`; см. `.github/workflows/`, [run-and-build.md](../project/run-and-build.md)). Production на выделенный сервер — отдельно, сборка `pnpm build:prod`.
+<a id="branch-policy"></a>
+
+- **`main`**: готова к продакшену / релизу, защищена. Push в `main` **может запустить деплой HTTPS-стенда**, если включён CI-workflow (`deploy.yml`; см. `.github/workflows/`, [ветки и деплой](#branch-policy)). Production на выделенный сервер — отдельно, сборка `pnpm build:prod`.
 - **`develop`**: интегрирует завершённые фичи, защищена (если отсутствует — использовать `main`). Push в `develop` деплой **не** запускает
 - **`build`**: долгоживущая ветка **HTTPS-стенда** (проверка нововведений). Не релиз и не замена `main`. Push в `build` **может запустить деплой** (те же правила CI, что для `main`, по настройкам workflow). Когда нужна пересборка для проверки — merge текущей ветки (часто `develop`) в `build` через `/git-merge-to-build` или вручную, затем push. Команда не удаляет и не предлагает удалять ветки
 - **Feature-ветки**: создаются из `develop`, короткоживущие, для одной фичи/бага
@@ -30,7 +34,9 @@ git checkout -b refactor/improve-logging-middleware
 
 ### OpenSpec change и feature-ветки
 
-Одна итерация = один **OpenSpec change** (`openspec new change "<id>"`) и короткоживущая feature-ветка. Карта шагов — [workflow.md](./workflow.md).
+<a id="openspec-feature-branches"></a>
+
+Одна итерация = один **OpenSpec change** (`/openspec-propose` в Cursor или `openspec new change "<id>"`) и короткоживущая feature-ветка. Общий цикл — [workflow.md](./workflow.md#openspec-change-cycle). Как выбрать имя ветки и когда её создавать — [workflow.md → Git и ветки](./workflow.md#git-branches-for-change).
 
 **Соглашение об именовании (из `<change-id>`):**
 
@@ -46,6 +52,14 @@ git checkout -b refactor/improve-logging-middleware
 2. `git fetch origin` → `git checkout <base>` → `git pull origin <base>`
 3. `git checkout -b <prefix>/<change-id>`
 4. Коммиты до merge через `/git-merge-to` или вручную (только с явным подтверждением пользователя)
+
+**Автоматизация (с подтверждением в Cursor):**
+
+- Скрипт [`scripts/create-feature-branch.mjs`](../../scripts/create-feature-branch.mjs)
+- `pnpm branch:feature -- <change-id> [--prefix feat|fix|chore] [--no-fetch]`
+- `/git-feature-branch` — план ветки, подтверждение, затем скрипт; вызывать **до первого коммита** артефактов change и до правок в `src/`; `/ops-apply-openspec` повторяет проверку ветки перед кодом
+- `--prefix fix` | `chore` — см. таблицу имён выше; `--no-fetch` — без `git fetch origin`
+- Скрипт не меняет OpenSpec и не делает commit/staging
 
 **Правила:**
 
@@ -78,7 +92,7 @@ git checkout -b refactor/improve-logging-middleware
 
 **Формат:** Следовать Conventional Commits — `type(scope): описание`
 
-Полные правила оформления сообщений коммитов в `docs/common/git-commit-description.md`.
+Полные правила оформления сообщений коммитов — [git-commit-description.md](./git-commit-description.md#commit-format).
 
 **Пример атомарных коммитов:**
 

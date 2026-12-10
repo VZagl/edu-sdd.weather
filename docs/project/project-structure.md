@@ -1,5 +1,7 @@
 # Структура проекта
 
+<a id="project-structure"></a>
+
 ## Каталоги
 
 | Путь       | Назначение                                                  |
@@ -10,6 +12,8 @@
 | `scripts/` | Вспомогательные скрипты (`verify:*`, build)                 |
 
 ## Импорты
+
+<a id="imports"></a>
 
 Код в `src/`: **parent-relative** импорты (`../`) **запрещены** — ESLint (`eslint.config.js`).
 
@@ -36,6 +40,8 @@
 
 ## Версия продукта
 
+<a id="product-version"></a>
+
 Отображаемая версия **X.Y.Z.B**:
 
 | Часть | Где хранится               | Смысл                                   |
@@ -45,4 +51,4 @@
 
 Строка **X.Y.Z.B** собирается только через `formatProductVersion` (`src/lib/productVersion.ts`), цепочка: `package.json` → `vite.config.ts` (`define.__APP_VERSION__`) → `APP_VERSION` в коде.
 
-После завершённой **product**-итерации (см. [workflow.md](../common/workflow.md)): релизная гигиена через **`/ops-close-change`** (`pnpm version:increment-build`, пункт в публичный [CHANGELOG.md](../../CHANGELOG.md) при необходимости). Пункт только о смене **B** не добавлять.
+После завершённой **product**-итерации (см. [workflow.md → релизная гигиена](../common/workflow.md#release-hygiene)): релизная гигиена через [`/ops-close-change`](../../.cursor/commands/ops-close-change.md#ops-close-change) (`pnpm version:increment-build`, пункт в публичный [CHANGELOG.md](../../CHANGELOG.md) при необходимости). Пункт только о смене **B** не добавлять.

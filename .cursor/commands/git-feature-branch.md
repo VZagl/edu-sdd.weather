@@ -1,17 +1,18 @@
 # git-feature-branch — Feature-ветка для OpenSpec change
 
-**Назначение:** Перед реализацией в `src/` создать ветку `feat/<change-id>` (или `fix/` / `chore/`) от актуальной `develop`. **Коммит и staging не выполнять.**
+**Назначение:** Создать ветку `{prefix}/<change-id>` от актуальной `develop` (или `main`) **до первого коммита** артефактов этого change и до правок в `src/`. **Коммит и staging не выполнять.**
 
-**Источники:** `docs/common/git-workflow.md`, `scripts/create-feature-branch.mjs`
+<a id="git-feature-branch"></a>
+
+**Источники:** [workflow.md](../../docs/common/workflow.md#git-branches-for-change), [git-workflow.md](../../docs/common/git-workflow.md#openspec-feature-branches), `scripts/create-feature-branch.mjs`
 
 ---
 
 ## Когда вызывать
 
-- Начало **apply** (реализация по `tasks.md`), если текущая ветка — не `feat/<change-id>` (или выбранный префикс).
+- После артефактов планирования (`openspec/changes/<id>/…`), **перед** `/git-commit` плана и **перед** правками в `src/`, если текущая ветка — не `{prefix}/<change-id>`.
+- Начало **apply** (`/ops-apply-openspec`), если ветка ещё не та же.
 - Пользователь явно просит создать feature-ветку для change.
-
-Планирование (только `openspec/changes/…`) обычно коммитят с `develop`; ветка нужна **до первой правки прикладного кода**.
 
 ---
 
@@ -27,7 +28,7 @@
    - что будет: `fetch` (если есть remote), checkout `develop` (или `main`), pull, `checkout -b`.
 6. **Дождаться явного подтверждения** пользователя («да», «создай ветку», …).
 7. Только после подтверждения выполнить `pnpm branch:feature -- <change-id>` (и `--prefix`, если не `feat`).
-8. Вывести `git branch --show-current` и напомнить: дальше реализация по `tasks.md` (`/ops-apply-openspec`).
+8. Вывести `git branch --show-current` и напомнить: дальше реализация по `tasks.md` ([`/ops-apply-openspec`](ops-apply-openspec.md#ops-apply-openspec)).
 
 ## Не делать
 

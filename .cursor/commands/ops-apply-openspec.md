@@ -2,20 +2,22 @@
 
 **Назначение:** Выполнить задачи из `tasks.md` активного change. Перед правками в `src/`, `e2e/` и продуктовом коде — **feature-ветка с подтверждением** (см. ниже).
 
-**Skill:** `openspec-apply-change` (`.agents/skills` или bundled). **Дополнительно:** `.cursor/commands/git-feature-branch.md`.
+<a id="ops-apply-openspec"></a>
 
-**Источники:** `docs/common/workflow.md`, `openspec/config.yaml`
+**Skill:** `openspec-apply-change` (`.agents/skills` или bundled). **Дополнительно:** [git-feature-branch.md](git-feature-branch.md#git-feature-branch).
+
+**Источники:** [workflow.md](../../docs/common/workflow.md#openspec-change-cycle), `openspec/config.yaml`
 
 ---
 
 ## Алгоритм
 
-### 0. Feature-ветка (до прикладного кода)
+### 0. Feature-ветка (та же ветка на весь change)
 
-1. Определить change-id (аргумент или контекст чата).
-2. Ожидаемое имя ветки: `feat/<change-id>` (или `fix/` / `chore/` по [git-workflow.md](../../docs/common/git-workflow.md)).
-3. Если `git branch --show-current` **не** совпадает с ожидаемой веткой — выполнить алгоритм **`/git-feature-branch`** для этого change-id (**с подтверждением** создания ветки).
-4. **Не** редактировать `src/`, `e2e/` и т.п., пока пользователь не подтвердил ветку и ветка не создана (или уже находится на ней).
+1. Определить `change-id` и `prefix` — [workflow.md → Git и ветки](../../docs/common/workflow.md#git-branches-for-change).
+2. Ожидаемое имя: `{prefix}/<change-id>`.
+3. Если `git branch --show-current` **не** совпадает — **`/git-feature-branch`** (**с подтверждением**). План (`openspec/changes/…`) и код коммитятся **только** на этой ветке.
+4. **Не** редактировать `src/`, `e2e/` и т.п., пока ветка не совпадает и пользователь не подтвердил её создание (если нужно).
 
 ### 1–N. Apply
 

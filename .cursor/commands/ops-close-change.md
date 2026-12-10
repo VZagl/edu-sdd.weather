@@ -2,7 +2,9 @@
 
 **Назначение:** После **уже выполненного** `openspec archive` для product-change выполнить **релизную гигиену**: инкремент `build`, при необходимости — пункт в `CHANGELOG.md`.
 
-**Источники:** [docs/common/workflow.md](../../docs/common/workflow.md) → «Релизная гигиена после product-change», [docs/project/project-structure.md](../../docs/project/project-structure.md) → «Версия продукта»
+<a id="ops-close-change"></a>
+
+**Источники:** [workflow.md → релизная гигиена](../../docs/common/workflow.md#release-hygiene), [project-structure.md → версия](../../docs/project/project-structure.md#product-version)
 
 **Не входит в команду:** `openspec validate`, `openspec archive`, `git add`, `git commit`, `git merge`.
 
@@ -74,7 +76,7 @@
 ### Шаг 4. Подготовить план релизной гигиены
 
 1. Прочитать `openspec/changes/archive/*<change-id>*/proposal.md` — кратко: пользовательский эффект (для CHANGELOG).
-2. Решить **CHANGELOG: да / нет** по [workflow.md](../../docs/common/workflow.md) (все условия одновременно):
+2. Решить **CHANGELOG: да / нет** по [workflow.md](../../docs/common/workflow.md#release-hygiene) (все условия одновременно):
    - были изменения в каталогах продукта (`src/`, заметные `docs/project/`, не только OpenSpec/tooling);
    - эффект заметен пользователю (аналог `feat` / `fix` / `perf`);
    - есть формулировка для пользователя (proposal или итог ветки).

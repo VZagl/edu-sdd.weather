@@ -4,14 +4,14 @@
 
 ## Контекст репозитория
 
-Перед продуктовой работой (код, `spec/`, зависимости, UI, тесты, план релиза) **прочитать точку входа проекта:** [docs/project/README.md](docs/project/README.md) и следовать указанным там документам.
+Перед продуктовой работой (код, `spec/`, зависимости, UI, тесты, план релиза) **прочитать точку входа проекта:** [docs/project/README.md](docs/project/README.md#project-docs) и следовать указанным там документам.
 
 Общие правила репозитория (Git, OpenSpec workflow, markdown, среда): [docs/common/](docs/common/).
 
 ## Структура docs
 
 - `docs/common/` — общие правила (git, workflow, dev-environment, agent-*, markdown).
-- `docs/project/` — **этот проект** (структура, стек, product-vision); точка входа — [README.md](docs/project/README.md).
+- `docs/project/` — **этот проект** (структура, стек, product-vision); точка входа — [README.md](docs/project/README.md#project-docs).
 - `openspec/` — планирование и durable specs (OpenSpec).
 
 ## Иерархия правил
@@ -19,7 +19,7 @@
 - **Этот файл (`AGENTS.md`)** — язык общения, подтверждение изменений, MCP, приоритеты, обнаружение конфликтов.
 - **`docs/project/`** — продукт, технологии, UI/i18n политика, `spec/`, ограничения репозитория.
 - **`docs/common/`** — workflow, Git, оформление коммитов и markdown.
-- **Slash-команды** — `.cursor/commands/*.md`; карта процесса — [workflow.md](docs/common/workflow.md).
+- **Slash-команды** — `.cursor/commands/*.md` (у каждой команды свой `#id` в файле); сводная таблица — [workflow.md → Slash-команды](docs/common/workflow.md#slash-commands); цикл OpenSpec — [workflow.md#openspec-change-cycle](docs/common/workflow.md#openspec-change-cycle).
 - **`openspec/`** — изменения и спецификации; контекст для артефактов — [openspec/config.yaml](openspec/config.yaml).
 - Личные User Rules пользователя не должны противоречить этому файлу. Другой репозиторий — свой `AGENTS.md` и свой `docs/project/`.
 
@@ -35,6 +35,8 @@
 ## Правила работы
 
 ### Язык общения
+
+<a id="communication-language"></a>
 
 #### Ответы в чате
 
@@ -125,7 +127,7 @@ describe('Рендеринг', () => {
 - Перед выполнением консольных команд ассистент обязан:
   - учитывать указанную в контексте операционную систему и shell (например, Windows + PowerShell);
   - подбирать команды и синтаксис, совместимые с этой средой;
-  - **Windows + PowerShell:** использовать `;` для цепочки команд, а не `&&` (в PowerShell 5.x `&&` не поддерживается). Подробнее: `docs/common/dev-environment.md`.
+  - **Windows + PowerShell:** использовать `;` для цепочки команд, а не `&&` (в PowerShell 5.x `&&` не поддерживается). Подробнее: [dev-environment.md](docs/common/dev-environment.md#dev-environment).
 
 - **Если команда кроссплатформенная, но реализуется по‑разному** (например, в `bash` и `powershell`):
   - **По умолчанию**: давать адаптированный вариант для текущей ОС (указанной в контексте).
@@ -262,11 +264,11 @@ describe('Рендеринг', () => {
 
 ### OpenSpec и workflow
 
-Планирование и требования — **OpenSpec** (`openspec/`), схема **spec-driven**.
+Карта шагов, slash-команды и релизная гигиена — [workflow.md](docs/common/workflow.md#openspec-change-cycle).
 
-- Перед продуктовой работой по фиче: активный change (`openspec list`, `openspec status --change "<id>"`).
-- **Реализация change** (`src/`, `e2e/`): команда [`.cursor/commands/ops-apply-openspec.md`](.cursor/commands/ops-apply-openspec.md) (`/ops-apply-openspec`) — **до первой правки прикладного кода** выполнить [`.cursor/commands/git-feature-branch.md`](.cursor/commands/git-feature-branch.md) (план ветки `feat/<change-id>`, подтверждение пользователя, затем `pnpm branch:feature -- <change-id>`).
-- Завершение итерации: `openspec validate` → `openspec archive`; релизная гигиена — [workflow.md](docs/common/workflow.md).
+- Новый change и артефакты планирования в Cursor: skill **openspec-propose** (`/openspec-propose`).
+- Реализация по `tasks.md`: [ops-apply-openspec.md](.cursor/commands/ops-apply-openspec.md#ops-apply-openspec) (`/ops-apply-openspec`; ветка — [git-feature-branch.md](.cursor/commands/git-feature-branch.md#git-feature-branch), [git-workflow.md](docs/common/git-workflow.md#openspec-feature-branches)).
+- Архив, validate, sync: CLI `openspec` или skills **openspec-archive-change** / **openspec-sync-specs** — по [workflow.md](docs/common/workflow.md#openspec-change-cycle) и [релизной гигиене](docs/common/workflow.md#release-hygiene).
 - При сжатии контекста чата — [`.cursor/rules/context-preservation.mdc`](.cursor/rules/context-preservation.mdc) (если файл есть в репозитории).
 
 ### Приоритет правил
@@ -318,12 +320,14 @@ describe('Рендеринг', () => {
 
 ### Правила вывода и редактирования
 
-- Вывод кода в чат: [docs/common/agent-output-rules.md](docs/common/agent-output-rules.md).
-- Внесение правок и сохранение комментариев: [docs/common/agent-editing-rules.md](docs/common/agent-editing-rules.md).
-- JSDoc и текстовые пояснения: [docs/common/agent-docstyle-rules.md](docs/common/agent-docstyle-rules.md).
-- Markdown-файлы (разметка, пустые строки, списки): [docs/common/markdown-conventions.md](docs/common/markdown-conventions.md).
+- Вывод кода в чат: [agent-output-rules.md](docs/common/agent-output-rules.md#agent-output).
+- Внесение правок и сохранение комментариев: [agent-editing-rules.md](docs/common/agent-editing-rules.md#agent-editing).
+- JSDoc и текстовые пояснения: [agent-docstyle-rules.md](docs/common/agent-docstyle-rules.md#agent-docstyle).
+- Markdown-файлы (разметка, пустые строки, списки): [markdown-conventions.md](docs/common/markdown-conventions.md#markdown).
 
 ### Staging (индекс Git) и контроль изменений
+
+<a id="staging-index"></a>
 
 Пользователь **вручную просматривает** правки в файлах после работы ИИ. Автоматический staging или коммит **лишает этого контроля** — это критично.
 
@@ -342,10 +346,10 @@ describe('Рендеринг', () => {
 
 **Если в индексе уже есть файлы** (IDE, `openspec`, hooks, прошлый шаг): **не коммитить** и **не добавлять** в индекс самостоятельно; **сообщить** пользователю, что в staged есть изменения, чтобы он решил сам. Снятие с индекса (`git restore --staged`) — **только по явной команде**.
 
-Дублирование в `.cursor/rules/git.mdc` (always apply).
+Краткая отсылка для always-apply: [`.cursor/rules/git.mdc`](.cursor/rules/git.mdc) → этот раздел.
 
 ### Создание описания коммитов
 
-Полное описание: [docs/common/git-commit-description.md](docs/common/git-commit-description.md).  
-Workflow Git: [docs/common/git-workflow.md](docs/common/git-workflow.md).  
-Команда: `/git-commit` (`.cursor/commands/git-commit.md`).
+Полное описание: [docs/common/git-commit-description.md](docs/common/git-commit-description.md#commit-format).  
+Workflow Git: [docs/common/git-workflow.md](docs/common/git-workflow.md#openspec-feature-branches).  
+Команда: [`/git-commit`](.cursor/commands/git-commit.md#git-commit).

@@ -7,7 +7,9 @@
 
 Сгенерируй описание merge-коммита, покажи его пользователю и дождись подтверждения перед выполнением merge.
 
-**Источники правил:** `docs/common/git-commit-description.md`, `docs/common/git-workflow.md`
+<a id="git-merge-to"></a>
+
+**Источники правил:** [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format), [git-workflow.md](../../docs/common/git-workflow.md#feature-branch-workflow)
 
 ---
 
@@ -40,16 +42,16 @@
 
 1. Выполни `git log <исходная_ветка> --oneline` и `git diff <целевая_ветка>..<исходная_ветка> --stat`.
 2. Проанализируй коммиты и изменённые файлы.
-3. Определи type (fix, feat, refactor, chore и т.д.) и scope по правилам `docs/common/git-commit-description.md`.
+3. Определи type (fix, feat, refactor, chore и т.д.) и scope по [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format).
 4. Создай заголовок: `type(scope): описание`.
-5. Сформируй **тело** по `docs/common/git-commit-description.md` → [«Тело коммита: смысл, а не инвентаризация»](../../docs/common/git-commit-description.md#тело-коммита-смысл-а-не-инвентаризация) и подраздел **«Merge-коммиты»** там же: итог вливаемой ветки для продукта/плана, не перечень коммитов и не `--stat` по файлам.
+5. Сформируй **тело** по [телу коммита](../../docs/common/git-commit-description.md#commit-message-body) и [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits): итог вливаемой ветки для продукта/плана, не перечень коммитов и не `--stat` по файлам.
 6. **Важно:** Итог для **продукта** (код, тесты, пользовательски значимая документация). **Не** перечислять служебные артефакты планирования (`openspec/changes/...` как инвентаризация путей); смысл change можно описать одной фразой.
-7. Перед показом — **самопроверка** из того же раздела (`git-commit-description.md`).
+7. Перед показом — **самопроверка** по [commit-self-check](../../docs/common/git-commit-description.md#commit-self-check).
 
 ### Шаг 5. Показать план и запросить подтверждение
 
 1. Выведи: исходная ветка, целевая ветка (`develop` или `main`), полное сгенерированное сообщение merge-коммита в блоке кода.
-2. Если цель — `main` (в т.ч. develop → main): кратко напомни, что push в `main` **может запустить деплой HTTPS-стенда**, если включён CI-workflow (см. `docs/common/git-workflow.md`, `.github/workflows/`).
+2. Если цель — `main` (в т.ч. develop → main): кратко напомни, что push в `main` **может запустить деплой HTTPS-стенда**, если включён CI-workflow (см. [git-workflow.md → ветки](../../docs/common/git-workflow.md#branch-policy), `.github/workflows/`).
 3. Спроси: «Выполнить merge ветки <исходная_ветка> в <целевая_ветка> с этим сообщением? Продолжить?»
 4. Дождись явного ответа пользователя.
 5. Если пользователь просит изменить сообщение — внеси правки, покажи обновлённое, снова спроси подтверждение. Повторяй до подтверждения.
@@ -78,7 +80,7 @@
 ## Не делать
 
 - **Merge без подтверждения:** Никогда не выполнять merge до явного подтверждения пользователя.
-- **Сообщение merge-коммита:** Тело — смысл ветки по `git-commit-description.md`, не инвентаризация файлов (см. шаг 4).
+- **Сообщение merge-коммита:** Тело — смысл ветки по [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits), не инвентаризация файлов (см. шаг 5).
 - **Кодировка:** Не использовать PowerShell `Out-File` или `[System.IO.File]::WriteAllText` для `.git-commit-msg.txt` — только инструмент `Write`. UTF-8 без BOM.
 - **Force push:** Не делать force push в `develop` или `main`.
 - **Удаление develop — ЗАПРЕЩЕНО:** После merge `develop` → `main` **запрещено** предлагать и выполнять удаление ветки `develop` (локально и на remote): `git branch -d`, `git branch -D`, `git push --delete`, `git push origin --delete develop` и любые аналоги. Даже если пользователь просит удалить `develop` в рамках этой команды — отказать и пояснить, что `develop` — долгоживущая интеграционная ветка.
@@ -97,7 +99,7 @@
 - [ ] Текущая ветка определена, не `main`
 - [ ] Исходная и целевая ветки определены (feature→develop|main или develop→main)
 - [ ] Целевая ветка обновлена (fetch, pull)
-- [ ] Заголовок merge по Conventional Commits; тело по `git-commit-description.md` (смысл ветки, merge-правила)
+- [ ] Заголовок merge по Conventional Commits; тело по [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits)
 - [ ] Самопроверка тела пройдена; итог ветки для продукта, не перечень OpenSpec-файлов
 - [ ] План показан (с напоминанием о деплое, если цель `main`), подтверждение получено
 - [ ] Файл `.git-commit-msg.txt` создан через `Write` (UTF-8 без BOM)

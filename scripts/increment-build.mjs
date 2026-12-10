@@ -1,5 +1,5 @@
 /**
- * Увеличивает поле `build` в package.json на 1 (релизная гигиена — workflow.md).
+ * Увеличивает поле `build` в package.json на 1 (релизная гигиена — docs/common/workflow.md#release-hygiene).
  * Запуск: node scripts/increment-build.mjs
  */
 import fs from 'node:fs';

@@ -2,7 +2,7 @@
 
 ## Context
 
-См. [proposal.md](./proposal.md). `src/` — демо Vite; инфраструктура репозитория уже под продукт. Политика локали — [i18n.md](../../docs/project/i18n.md). Ограничения: [tech-stack-frontend.md](../../docs/project/tech-stack-frontend.md), [project-structure.md](../../docs/project/project-structure.md).
+См. [proposal.md](./proposal.md). `src/` — демо Vite; инфраструктура репозитория уже под продукт. Политика локали — [i18n.md](../../docs/project/i18n.md#locale-runtime). Ограничения: [tech-stack-frontend.md](../../docs/project/tech-stack-frontend.md#i18n), [project-structure.md](../../docs/project/project-structure.md#imports).
 
 ## Goals / Non-Goals
 
