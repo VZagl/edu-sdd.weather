@@ -15,7 +15,7 @@
 ```text
 openspec new change "<id>"
     → proposal.md → specs (delta) → design.md → tasks.md
-    → реализация в src/ (чеклисты в tasks.md)
+    → /ops-apply-openspec        # реализация по tasks.md (ветка feat/<id> перед src/)
     → openspec validate --change "<id>"
     → /git-commit (продукт и/или docs)
     → openspec archive "<id>"   # merge delta → openspec/specs/
@@ -28,6 +28,7 @@ openspec new change "<id>"
 | Зачем и scope     | `openspec/changes/<id>/proposal.md`                  |
 | Требования        | delta `specs/**` → после archive `openspec/specs/`   |
 | Как строить       | `design.md`                                          |
+| Реализация        | `tasks.md` + `/ops-apply-openspec`                   |
 | Что делать сейчас | `tasks.md` (`openspec list` — прогресс задач)        |
 | Активные changes  | `openspec list`                                      |
 | История change    | `openspec/changes/archive/` после `openspec archive` |
